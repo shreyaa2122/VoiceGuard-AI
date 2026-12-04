@@ -1,0 +1,32 @@
+# Single command:  docker compose up --build
+# Clean shutdown:  docker compose down --remove-orphans   (add -v to also delete the DB volume)
+services:
+  backend:
+    build:
+      context: .
+      target: backend
+    env_file:
+      - path: .env        # optional: the app runs fine without it (no API key needed)
+        required: false
+    environment:
+      LOAD_SAMPLE_DATA: "true"
+      CORS_ORIGINS: "http://localhost:3000"
+    volumes:
+      - voiceguard-data:/srv/data
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      target: frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+
+volumes:
+  voiceguard-data:

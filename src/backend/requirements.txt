@@ -1,0 +1,8 @@
+# Runtime dependencies (pinned). Versions verified to resolve together in Phase 1.
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+SQLAlchemy==2.1.9
+# Gemini SDK (used only by the AI evaluation module; app runs without an API key)
+google-genai==3.7.0
